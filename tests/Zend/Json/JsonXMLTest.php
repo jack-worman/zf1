@@ -13,7 +13,7 @@
  * obtain it through the world-wide-web, please send an email
  * to license@zend.com so we can send you a copy immediately.
  */
-error_reporting(E_ALL | E_STRICT); // now required for each test suite
+error_reporting(E_ALL); // now required for each test suite
 
 /**
  * @group      Zend_Json

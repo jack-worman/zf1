@@ -2206,8 +2206,8 @@ class Zend_Form implements Iterator, Countable, Zend_Validate_Interface
             $arrayPath = \trim((string) substr((string) $arrayPath, $arrayPos + 1), ']');
         }
 
-        if (isset($value[$arrayPath])) {
-            $value = $value[$arrayPath];
+        if (isset($value[$arrayPath ?? ''])) {
+            $value = $value[$arrayPath ?? ''];
         }
 
         return $value;
