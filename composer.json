@@ -19,8 +19,7 @@
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.89.1",
-        "jworman/dbunit": "5.0.0",
-        "jworman/phpunit": "1.0.0",
+        "jworman/phpunit": "1.0.1",
         "php-parallel-lint/php-parallel-lint": "^1.4.0"
     },
     "autoload": {
@@ -61,7 +60,7 @@
                 "ignore": {
                     "symfony/yaml": {
                         "constraint": "^2.0",
-                        "reason": "Only the TAP logger of jworman/phpunit and the YAML data sets of jworman/dbunit use it, and the tests use neither."
+                        "reason": "Only the TAP logger of jworman/phpunit uses it, which the tests don't."
                     }
                 }
             }

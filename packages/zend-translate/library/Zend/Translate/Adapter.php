@@ -306,7 +306,7 @@ abstract class Zend_Translate_Adapter
             $this->_addTranslationData($options);
         }
 
-        if ((true === isset($this->_translate[$originate])) and (count($this->_translate[$originate]) > 0)) {
+        if ((true === isset($this->_translate[$originate ?? ''])) and (count($this->_translate[$originate ?? '']) > 0)) {
             $this->setLocale($originate);
         }
 
