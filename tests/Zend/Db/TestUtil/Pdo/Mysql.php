@@ -40,8 +40,8 @@ class Zend_Db_TestUtil_Pdo_Mysql extends Zend_Db_TestUtil_Mysqli
             $constants['driver_options'] = [];
         }
 
-        if (!isset($constants['driver_options'][PDO::MYSQL_ATTR_USE_BUFFERED_QUERY])) {
-            $constants['driver_options'][PDO::MYSQL_ATTR_USE_BUFFERED_QUERY] = true;
+        if (!isset($constants['driver_options'][Pdo\Mysql::ATTR_USE_BUFFERED_QUERY])) {
+            $constants['driver_options'][Pdo\Mysql::ATTR_USE_BUFFERED_QUERY] = true;
         }
 
         return $constants;

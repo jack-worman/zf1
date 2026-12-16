@@ -94,17 +94,17 @@ class Zend_Db_Adapter_Pdo_MysqlTest extends Zend_Db_Adapter_Pdo_TestCommon
     {
         $params = $this->_util->getParams();
 
-        $params['driver_options'] = [PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => true];
+        $params['driver_options'] = [Pdo\Mysql::ATTR_USE_BUFFERED_QUERY => true];
 
         $db = Zend_Db::factory($this->getDriver(), $params);
 
-        $this->assertTrue((bool) $db->getConnection()->getAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY));
+        $this->assertTrue((bool) $db->getConnection()->getAttribute(Pdo\Mysql::ATTR_USE_BUFFERED_QUERY));
 
-        $params['driver_options'] = [PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => false];
+        $params['driver_options'] = [Pdo\Mysql::ATTR_USE_BUFFERED_QUERY => false];
 
         $db = Zend_Db::factory($this->getDriver(), $params);
 
-        $this->assertFalse((bool) $db->getConnection()->getAttribute(PDO::MYSQL_ATTR_USE_BUFFERED_QUERY));
+        $this->assertFalse((bool) $db->getConnection()->getAttribute(Pdo\Mysql::ATTR_USE_BUFFERED_QUERY));
     }
 
     public function testAdapterInsertSequence()
@@ -267,7 +267,7 @@ class Zend_Db_Adapter_Pdo_MysqlTest extends Zend_Db_Adapter_Pdo_TestCommon
     public function testZF2101()
     {
         $params = $this->_util->getParams();
-        $params['driver_options'] = [PDO::MYSQL_ATTR_USE_BUFFERED_QUERY => true];
+        $params['driver_options'] = [Pdo\Mysql::ATTR_USE_BUFFERED_QUERY => true];
         $db = Zend_Db::factory($this->getDriver(), $params);
 
         // Set default bound value
