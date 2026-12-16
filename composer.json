@@ -56,6 +56,16 @@
         "php-cs-fixer": "vendor/bin/php-cs-fixer fix"
     },
     "config": {
+        "policy": {
+            "advisories": {
+                "ignore": {
+                    "symfony/yaml": {
+                        "constraint": "^2.0",
+                        "reason": "Only the TAP logger of jworman/phpunit and the YAML data sets of jworman/dbunit use it, and the tests use neither."
+                    }
+                }
+            }
+        },
         "sort-packages": true
     }
 }

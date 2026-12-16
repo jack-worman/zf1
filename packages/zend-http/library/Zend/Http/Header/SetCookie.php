@@ -129,19 +129,19 @@ class Zend_Http_Header_SetCookie
 
                 // Process the remanining elements
                 switch (str_replace(['-', '_'], '', strtolower((string) $headerKey))) {
-                    case 'expires' : $header->setExpires($headerValue);
+                    case 'expires': $header->setExpires($headerValue);
                         break;
-                    case 'domain'  : $header->setDomain($headerValue);
+                    case 'domain': $header->setDomain($headerValue);
                         break;
-                    case 'path'    : $header->setPath($headerValue);
+                    case 'path': $header->setPath($headerValue);
                         break;
-                    case 'secure'  : $header->setSecure(true);
+                    case 'secure': $header->setSecure(true);
                         break;
                     case 'httponly': $header->setHttponly(true);
                         break;
-                    case 'version' : $header->setVersion((int) $headerValue);
+                    case 'version': $header->setVersion((int) $headerValue);
                         break;
-                    case 'maxage'  : $header->setMaxAge((int) $headerValue);
+                    case 'maxage': $header->setMaxAge((int) $headerValue);
                         break;
                     default:
                         // Intentionally omitted
