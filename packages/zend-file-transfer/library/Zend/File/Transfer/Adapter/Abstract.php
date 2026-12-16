@@ -1134,7 +1134,7 @@ abstract class Zend_File_Transfer_Adapter_Abstract
             if (isset($this->_files[$key]['destination'])) {
                 $destinations[$key] = $this->_files[$key]['destination'];
             } else {
-                $tmpdir = $this->_getTmpDir();
+                $tmpdir = $this->_createUploadDir();
                 $this->setDestination($tmpdir, $key);
                 $destinations[$key] = $tmpdir;
             }
@@ -1480,6 +1480,32 @@ abstract class Zend_File_Transfer_Adapter_Abstract
         }
 
         return $this->_tmpDir;
+    }
+
+    /**
+     * Creates a private directory for one file in the temp directory, removed with its contents at shutdown.
+     *
+     * @throws Zend_File_Transfer_Exception
+     */
+    private function _createUploadDir(): string
+    {
+        $directory = $this->_getTmpDir().DIRECTORY_SEPARATOR.'zf1_upload_'.bin2hex(random_bytes(16));
+        if (!@mkdir($directory, 0700)) {
+            throw new Zend_File_Transfer_Exception('Could not create an upload directory in the temp directory');
+        }
+
+        register_shutdown_function(static function () use ($directory): void {
+            if (!is_dir($directory)) {
+                return;
+            }
+
+            foreach (array_diff(scandir($directory), ['.', '..']) as $entry) {
+                unlink($directory.DIRECTORY_SEPARATOR.$entry);
+            }
+            rmdir($directory);
+        });
+
+        return $directory;
     }
 
     /**

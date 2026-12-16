@@ -174,6 +174,38 @@ class Zend_File_Transfer_Adapter_HttpTest extends PHPUnit_Framework_TestCase
         $this->assertTrue($this->adapter->receive());
     }
 
+    public function testSameNamedUploadsGetSeparatePrivateDirectories()
+    {
+        $_FILES = [
+            'txt' => [
+                'name' => 'test.txt',
+                'type' => 'plain/text',
+                'size' => 8,
+                'tmp_name' => __DIR__.DIRECTORY_SEPARATOR.'_files'.DIRECTORY_SEPARATOR.'test.txt',
+                'error' => 0]];
+        $first = (new Zend_File_Transfer_Adapter_HttpTest_MockAdapter())->getFileName('txt');
+        $second = (new Zend_File_Transfer_Adapter_HttpTest_MockAdapter())->getFileName('txt');
+
+        $this->assertNotEquals(dirname($first), dirname($second));
+        $this->assertEquals('test.txt', basename($first));
+        $this->assertEquals('test.txt', basename($second));
+        $this->assertEquals(0700, fileperms(dirname($first)) & 0777);
+    }
+
+    public function testUploadDirectoryIsRemovedAtShutdown()
+    {
+        $script = 'require '.var_export(dirname(__DIR__, 5).'/vendor/autoload.php', true).';'
+            .'$_FILES = ["txt" => ["name" => "test.txt", "type" => "plain/text", "size" => 8, "tmp_name" => "/nonexistent", "error" => 0]];'
+            .'$path = (new Zend_File_Transfer_Adapter_Http())->getFileName("txt");'
+            .'file_put_contents($path, "content");'
+            .'echo $path;';
+        exec(escapeshellarg(PHP_BINARY).' -r '.escapeshellarg($script), $output, $status);
+
+        $this->assertEquals(0, $status);
+        $this->assertEquals('test.txt', basename($output[0]));
+        $this->assertFileNotExists(dirname($output[0]));
+    }
+
     public function testMultiFiles()
     {
         $_FILES = [
