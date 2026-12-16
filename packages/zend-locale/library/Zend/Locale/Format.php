@@ -80,7 +80,7 @@ class Zend_Locale_Format
             }
 
             switch ($name) {
-                case 'number_format' :
+                case 'number_format':
                     if (Zend_Locale_Format::STANDARD == $value) {
                         $locale = self::$_options['locale'];
                         if (isset($options['locale'])) {
@@ -93,7 +93,7 @@ class Zend_Locale_Format
                     }
                     break;
 
-                case 'date_format' :
+                case 'date_format':
                     if (Zend_Locale_Format::STANDARD == $value) {
                         $locale = self::$_options['locale'];
                         if (isset($options['locale'])) {
@@ -111,35 +111,35 @@ class Zend_Locale_Format
                     }
                     break;
 
-                case 'format_type' :
+                case 'format_type':
                     if (('php' != $value) && ('iso' != $value)) {
                         throw new Zend_Locale_Exception("Unknown date format type '$value'. Only 'iso' and 'php'".' are supported.');
                     }
                     break;
 
-                case 'fix_date' :
+                case 'fix_date':
                     if ((true !== $value) && (false !== $value)) {
                         throw new Zend_Locale_Exception('Enabling correction of dates must be either true or false'."(fix_date='$value').");
                     }
                     break;
 
-                case 'locale' :
+                case 'locale':
                     $options['locale'] = Zend_Locale::findLocale($value);
                     break;
 
-                case 'cache' :
+                case 'cache':
                     if ($value instanceof Zend_Cache_Core) {
                         Zend_Locale_Data::setCache($value);
                     }
                     break;
 
-                case 'disablecache' :
+                case 'disablecache':
                     if (null !== $value) {
                         Zend_Locale_Data::disableCache($value);
                     }
                     break;
 
-                case 'precision' :
+                case 'precision':
                     if (null === $value) {
                         $value = -1;
                     }

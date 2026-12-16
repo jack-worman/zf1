@@ -222,16 +222,16 @@ class Zend_Db_Statement_Db2 extends Zend_Db_Statement
         }
 
         switch ($style) {
-            case Zend_Db::FETCH_NUM :
+            case Zend_Db::FETCH_NUM:
                 $row = db2_fetch_array($this->_stmt);
                 break;
-            case Zend_Db::FETCH_ASSOC :
+            case Zend_Db::FETCH_ASSOC:
                 $row = db2_fetch_assoc($this->_stmt);
                 break;
-            case Zend_Db::FETCH_BOTH :
+            case Zend_Db::FETCH_BOTH:
                 $row = db2_fetch_both($this->_stmt);
                 break;
-            case Zend_Db::FETCH_OBJ :
+            case Zend_Db::FETCH_OBJ:
                 $row = db2_fetch_object($this->_stmt);
                 break;
             case Zend_Db::FETCH_BOUND:

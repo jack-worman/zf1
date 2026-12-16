@@ -89,7 +89,7 @@ jobs:
           cp tests/TestConfiguration.ci.php tests/TestConfiguration.php
           echo "Existing locales"
           locale -a
-          sudo apt-get update && sudo apt-get install tzdata locales -y && sudo locale-gen $LOCALES
+          sudo apt-get update && sudo apt-get install tzdata tzdata-legacy locales -y && sudo locale-gen $LOCALES
           echo "All languages..."
           locale -a
 

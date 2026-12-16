@@ -3892,7 +3892,7 @@ class Zend_Date extends Zend_Date_DateObject
             }
         } else {
             switch (iconv_strlen($day, 'UTF-8')) {
-                case 1 :
+                case 1:
                     $type = self::WEEKDAY_NARROW;
                     break;
                 case 2:
